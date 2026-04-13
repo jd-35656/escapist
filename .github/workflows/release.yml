@@ -132,7 +132,7 @@ jobs:
           echo "pushed_sha=$(git rev-parse HEAD)" >> $GITHUB_OUTPUT
 
       - name: 🚀 Create GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ env.new_version }}
           name: Release ${{ env.new_version }}
@@ -167,7 +167,7 @@ jobs:
         run: nox --error-on-missing-interpreters --non-interactive --session build
 
       - name: 📤 Upload dist artifact
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: dist-artifact
           path: dist/*
@@ -183,13 +183,13 @@ jobs:
 
     steps:
       - name: 📥 Download dist artifact
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: dist-artifact
           path: dist
 
       - name: 🧾 Generate SLSA attestation
-        uses: actions/attest-build-provenance@v3
+        uses: actions/attest-build-provenance@v4
         with:
           subject-path: "dist/*"
 
